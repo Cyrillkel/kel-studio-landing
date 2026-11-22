@@ -128,6 +128,9 @@ async function sendTelegram(lead: Lead, signal: AbortSignal) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return false;
+  // Another address of the Bot API (our relay abroad) when the server cannot
+  // reach api.telegram.org, the same variable as in kel-pulse.
+  const api = (process.env.TELEGRAM_API_BASE ?? "https://api.telegram.org").replace(/\/+$/, "");
 
   const text = [
     "<b>Новая заявка с сайта</b>",
@@ -145,7 +148,7 @@ async function sendTelegram(lead: Lead, signal: AbortSignal) {
 
   return postJson(
     "telegram",
-    `https://api.telegram.org/bot${token}/sendMessage`,
+    `${api}/bot${token}/sendMessage`,
     { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true },
     signal,
   );

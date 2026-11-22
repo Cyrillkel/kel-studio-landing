@@ -92,7 +92,7 @@ Large soft gradients between the dark page colors can show as stripes and rings 
 
 `POST /api/contact` validates the request with the same rules as the form (`lib/contactSchema.ts`) and delivers the lead through two independent channels:
 
-- Telegram bot: needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+- Telegram bot: needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Since November 2026 the server cannot reach `api.telegram.org`, so production sets `TELEGRAM_API_BASE` to our relay on Cloudflare Workers (`../tools/telegram-relay/`); kel-pulse uses the same variable.
 - Email through the Resend HTTPS API: needs `RESEND_API_KEY`, `LEADS_EMAIL_TO` and `LEADS_EMAIL_FROM`.
 
 A channel with missing variables is skipped; if no channel delivers, the endpoint answers 502. Spam protection needs no captcha: a hidden honeypot field, a minimum fill time, a limit on links in the message, and a per-IP rate limit kept in memory (one server instance). Set the variables in `.env.local` for local runs and in the server environment in production; never commit them.
