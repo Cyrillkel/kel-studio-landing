@@ -2,6 +2,7 @@ import { after, type NextRequest } from "next/server";
 import ru from "@/locales/ru.json";
 import { OTHER_SERVICE, parseContact } from "@/lib/contactSchema";
 import type { ServiceSlug } from "@/lib/services";
+import { postTelegram, TelegramRetry } from "@/lib/telegram";
 
 // Leads go to Telegram and by email. The hosting blocks outbound SMTP ports,
 // so mail goes out through Resend's HTTPS API.
@@ -46,14 +47,11 @@ function rateLimited(ip: string) {
 const escapeHtml = (text: string) =>
   text.replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]!);
 
-// Telegram is the shaky channel from this server: connections to api.telegram.org
-// fail in streaks of up to about ten seconds (the first tries after a quiet period,
-// measured on 04.10.2026), while the mail API answers every time. So every attempt
-// has a time limit, a channel keeps trying with pauses for a while (long enough to
-// outlast a streak), and the visitor is answered as soon as ONE channel has the
-// lead; the other one carries on after that.
+// Keep the foreground wait bounded. Once email succeeds the visitor has
+// a response and Telegram can outlast a longer relay outage in after().
 type Attempts = { windowMs: number; attemptMs: number; pauseMs: number };
-const TELEGRAM: Attempts = { windowMs: 20000, attemptMs: 3000, pauseMs: 2000 };
+const TELEGRAM: Attempts = { windowMs: 20000, attemptMs: 10000, pauseMs: 500 };
+const TELEGRAM_BACKGROUND_MS = 120000;
 const EMAIL: Attempts = { windowMs: 15000, attemptMs: 8000, pauseMs: 1000 };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -95,19 +93,29 @@ async function postJson(
 async function deliver(
   label: string,
   { windowMs, attemptMs, pauseMs }: Attempts,
-  send: (signal: AbortSignal) => Promise<boolean>,
+  send: (signal: AbortSignal, attempt: number) => Promise<boolean>,
+  backgroundWindow?: () => number,
 ) {
-  const giveUpAt = Date.now() + windowMs;
+  const start = Date.now();
+  const remaining = () => Math.max(windowMs, backgroundWindow?.() ?? 0) - (Date.now() - start);
   for (let attempt = 1; ; attempt++) {
+    let delay = backgroundWindow ? Math.min(pauseMs * 2 ** (attempt - 1), 15000) : pauseMs;
     try {
-      const sent = await send(AbortSignal.timeout(attemptMs));
-      if (sent && attempt > 1) console.log(`${label}: delivered on attempt ${attempt}`);
+      const sent = await send(AbortSignal.timeout(Math.max(0, Math.min(attemptMs, remaining()))), attempt);
+      if (sent) console.log(`${label}: delivered on attempt ${attempt}`);
       return sent;
     } catch (error) {
-      console.error(`${label}: attempt ${attempt} failed:`, reason(error));
+      if (error instanceof TelegramRetry) delay = Math.max(delay, error.waitMs);
+      const detail = label === "telegram" && !(error instanceof TelegramRetry)
+        ? (error as NodeJS.ErrnoException)?.code ?? "request failed"
+        : reason(error);
+      console.error(`${label}: attempt ${attempt} failed:`, detail);
     }
-    if (Date.now() + pauseMs >= giveUpAt) return false;
-    await sleep(pauseMs);
+    if (delay >= remaining()) {
+      console.error(`${label}: delivery failed after ${attempt} attempts`);
+      return false;
+    }
+    await sleep(delay);
   }
 }
 
@@ -124,10 +132,13 @@ function anyDelivered(channels: Promise<boolean>[]) {
   });
 }
 
-async function sendTelegram(lead: Lead, signal: AbortSignal) {
+async function sendTelegram(lead: Lead, signal: AbortSignal, attempt: number) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chat) return false;
+  if (!token || !chat) {
+    console.error("telegram: missing bot token or chat ID");
+    return false;
+  }
   // Another address of the Bot API (our relay abroad) when the server cannot
   // reach api.telegram.org, the same variable as in kel-pulse.
   const api = (process.env.TELEGRAM_API_BASE ?? "https://api.telegram.org").replace(/\/+$/, "");
@@ -146,11 +157,11 @@ async function sendTelegram(lead: Lead, signal: AbortSignal) {
     .filter(Boolean)
     .join("\n");
 
-  return postJson(
-    "telegram",
+  return postTelegram(
     `${api}/bot${token}/sendMessage`,
     { chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true },
     signal,
+    attempt,
   );
 }
 
@@ -212,13 +223,22 @@ export async function POST(request: NextRequest) {
   const lead: Lead = { ...fields, service: serviceName(fields.service), page };
   // Both channels start now and retry on their own; whichever is still trying
   // when the answer goes out carries on after it.
-  const telegram = deliver("telegram", TELEGRAM, (signal) => sendTelegram(lead, signal));
-  const mail = deliver("email", EMAIL, (signal) => sendEmail(lead, signal));
+  let mailed = false;
+  const mail = deliver("email", EMAIL, (signal) => sendEmail(lead, signal)).then((ok) => {
+    mailed = ok;
+    return ok;
+  });
+  const telegram = deliver(
+    "telegram",
+    TELEGRAM,
+    (signal, attempt) => sendTelegram(lead, signal, attempt),
+    () => mailed ? TELEGRAM_BACKGROUND_MS : 0,
+  );
   after(() => Promise.all([telegram, mail]));
 
   // One channel through is enough for the visitor; the other logs its own failure.
   if (!(await anyDelivered([telegram, mail]))) {
-    console.error("lead lost, no channel available:", lead.email || lead.phone);
+    console.error("lead lost, no channel available");
     return Response.json({ ok: false }, { status: 502 });
   }
   return Response.json({ ok: true });

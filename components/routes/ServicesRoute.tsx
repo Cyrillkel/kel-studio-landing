@@ -6,7 +6,7 @@ import { withLang, type Lang, type PathPair } from "@/lib/lang";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbNode, graph, serviceListNode, webPageNode } from "@/lib/schema";
 import { SERVICES_PATH } from "@/lib/services";
-import { SITE_URL } from "@/lib/site";
+import { PAGE_UPDATED, SITE_URL } from "@/lib/site";
 
 // The page that lists every service (/services, /en/services).
 export const servicesPaths: PathPair = { ru: SERVICES_PATH, en: withLang(SERVICES_PATH, "en") };
@@ -27,6 +27,7 @@ export default function ServicesRoute({ lang }: { lang: Lang }) {
         name: hub.metaTitle,
         description: hub.metaDescription,
         lang,
+        modified: PAGE_UPDATED.services,
         type: "CollectionPage",
         breadcrumb: true,
         mainEntityId: `${SITE_URL}${path}#list`,

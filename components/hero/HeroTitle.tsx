@@ -27,9 +27,14 @@ const TITLE_STYLE = {
 } as CSSProperties;
 
 export default function HeroTitle() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const words = t("hero.titleWords", { returnObjects: true }) as string[];
   const wordsKey = words.join("|");
+  // The Russian line now includes a compound word. Reserve space for the
+  // longest variant, including the animated caret, even before fonts load.
+  const titleSize = i18n.language === "ru"
+    ? "text-[length:min(4.5rem,calc((100vw_-_3rem)/11.9))] [@media(max-height:500px)]:text-[length:min(2.25rem,calc((100vw_-_3rem)/11.9))]"
+    : "text-[length:min(3rem,calc((100vw_-_3rem)/7.1))] md:text-7xl [@media(max-height:500px)]:text-4xl";
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -213,24 +218,24 @@ export default function HeroTitle() {
   return (
     <h1
       ref={titleRef}
+      aria-label={`${t("hero.titleLine1")} ${words[0]} ${t("hero.titleTail")}`}
       data-stars-avoid
       style={TITLE_STYLE}
-      // Bottom padding keeps the last line's descenders inside the mask. On
-      // phones the size shrinks below 390px so the widest word still fits a line.
-      className="mb-[calc(1.5rem_-_0.2em)] pb-[0.2em] font-heading text-[length:min(3rem,calc((100vw_-_3rem)/7.1))] leading-tight font-bold text-white md:text-7xl [@media(max-height:500px)]:text-4xl roomy:text-[clamp(3rem,min(4.6vw,8vh),4.5rem)]"
+      // Bottom padding keeps the last line's descenders inside the mask.
+      className={`mb-[calc(1.5rem_-_0.2em)] pb-[0.2em] font-heading leading-tight font-bold text-white roomy:text-[clamp(3rem,min(4.6vw,8vh),4.5rem)] ${titleSize}`}
     >
       {/* Extra bottom padding keeps descenders out of each line's overflow clip. */}
       <span className="-mb-[0.15em] block overflow-hidden pb-[0.15em]">
-        <span className="hero-line block">{t("hero.titleLine1")}</span>{" "}
+        <span className="hero-line block text-balance">{t("hero.titleLine1")}</span>{" "}
       </span>
       <span className="-mb-[0.15em] block overflow-hidden pb-[0.15em]">
         <span className="hero-line block">
           {/* Remounted per language, so the hook's rewritten text never meets React's.
               Left-aligned so a word typed into its reserved width starts at the caret. */}
-          <span key={wordsKey} className="hero-word relative inline-block text-left align-top">
+          <span key={wordsKey} className="hero-word relative inline-block text-left align-top whitespace-nowrap">
             {words[0]}
           </span>{" "}
-          <span className="hero-tail">{t("hero.titleTail")}</span>
+          <span className="hero-tail whitespace-nowrap">{t("hero.titleTail")}</span>
         </span>
       </span>
     </h1>

@@ -78,7 +78,7 @@
       },
       {
         "title": "SEO Promotion",
-        "price": "from $200"
+        "price": "from $200/month"
       },
       {
         "title": "Yandex Direct Management",
@@ -547,6 +547,7 @@
     "items": {
       "landing": {
         "name": "Landing pages",
+        "updatedAt": "2026-10-18",
         "title": "Turnkey landing page development",
         "metaTitle": "Landing page development from $500 - KEL Studio",
         "metaDescription": "Turnkey landing pages and one-page sites: design, layout, request form and analytics. 1-2 weeks, from $500.",
@@ -621,6 +622,7 @@
       },
       "vizitka": {
         "name": "Business card sites",
+        "updatedAt": "2026-10-18",
         "title": "Turnkey business card website",
         "metaTitle": "Business card website development from $200 - KEL Studio",
         "metaDescription": "Business card websites for companies, specialists and craftsmen: design, responsive layout, contacts, request form. 1-2 weeks, from $200.",
@@ -691,6 +693,7 @@
       },
       "corporate": {
         "name": "Corporate websites",
+        "updatedAt": "2026-11-16",
         "title": "Turnkey corporate website development",
         "metaTitle": "Corporate website development from $1,000 - KEL Studio",
         "metaDescription": "Turnkey corporate websites: structure, design, service catalog, admin panel and integrations. 3-5 weeks, from $1,000.",
@@ -765,6 +768,7 @@
       },
       "ecommerce": {
         "name": "Online stores",
+        "updatedAt": "2026-10-18",
         "title": "Turnkey online store development",
         "metaTitle": "Online store development from $1,500 - KEL Studio",
         "metaDescription": "Turnkey online stores: catalog, cart, payment, delivery, MoySklad and CRM integration. From 1.5 months, from $1,500.",
@@ -839,6 +843,7 @@
       },
       "wordpress": {
         "name": "WordPress websites",
+        "updatedAt": "2026-10-18",
         "title": "Turnkey WordPress websites",
         "metaTitle": "Turnkey WordPress website creation - KEL Studio",
         "metaDescription": "WordPress website development: design, theme layout, plugins and a convenient admin where you change texts and pages yourself. Price depends on the type of site.",
@@ -913,6 +918,7 @@
       },
       "design": {
         "name": "Web design",
+        "updatedAt": "2026-10-18",
         "title": "Web design and UI/UX design of websites",
         "metaTitle": "Order website design: web design and UI/UX from $200 - KEL Studio",
         "metaDescription": "Website and interface design to order: prototype, layout, UI/UX design for landing pages, corporate websites and applications. From $200.",
@@ -987,13 +993,14 @@
       },
       "seo": {
         "name": "SEO promotion",
+        "updatedAt": "2026-12-19",
         "title": "SEO promotion in Yandex and Google",
         "metaTitle": "SEO promotion in Yandex and Google from $200 - KEL Studio",
         "metaDescription": "Website promotion in Yandex and Google: technical audit, semantics, page optimization and reporting. No promises of \"top 1 in a week\". From $200.",
         "short": "Audit, semantics, optimization and monthly reports. First changes usually come in 2-3 months.",
-        "lead": "We promote sites in Yandex and Google. We start with an audit and semantics, then fix the site and texts, and send a report with numbers once a month. From $200; first changes usually appear in 2-3 months.",
+        "lead": "We promote sites in Yandex and Google. We start with an audit and semantics, then fix the site and texts, and send a report with numbers once a month. From $200 a month, first changes usually appear in 2-3 months.",
         "cta": "Calculate promotion",
-        "price": "from $200",
+        "price": "from $200/month",
         "term": "first changes usually in 2-3 months",
         "bodyTitle": "SEO promotion with a monthly report",
         "body": [
@@ -1039,7 +1046,7 @@
         "faq": [
           {
             "q": "How much does SEO promotion cost?",
-            "a": "Promotion starts from $200. The cost depends on the size of the site, competition in the niche and scope of work. After the audit we propose a plan and name the price."
+            "a": "Promotion starts at $200 per month. The cost depends on the size of the site, competition in the niche and scope of work. After the audit we propose a plan and name the price."
           },
           {
             "q": "How soon will there be results?",
@@ -1061,6 +1068,7 @@
       },
       "seo-audit": {
         "name": "SEO audit",
+        "updatedAt": "2026-10-16",
         "title": "SEO audit of a website to order",
         "metaTitle": "SEO audit of a website: technical and content - KEL Studio",
         "metaDescription": "Order an SEO audit: checking indexing, speed, structure, texts and errors. Get a clear report and a prioritized fix plan.",
@@ -1131,6 +1139,7 @@
       },
       "yandex-direct": {
         "name": "Yandex Direct",
+        "updatedAt": "2026-10-16",
         "title": "Yandex Direct setup and management",
         "metaTitle": "Yandex Direct setup and management from $200 - KEL Studio",
         "metaDescription": "Turnkey contextual advertising in Yandex Direct: queries, ads, bids, analytics and reports. Ad management from $200.",
@@ -1205,6 +1214,7 @@
       },
       "google-ads": {
         "name": "Google Ads",
+        "updatedAt": "2026-10-16",
         "title": "Google Ads setup and management",
         "metaTitle": "Google Ads setup and management outside Russia - KEL Studio",
         "metaDescription": "Google Ads setup for markets outside Russia: search, display and YouTube ads, remarketing, goal tracking and reports. The price is named after the brief.",
@@ -1279,6 +1289,7 @@
       },
       "vk-ads": {
         "name": "VK targeting",
+        "updatedAt": "2026-10-16",
         "title": "Targeted advertising setup on VKontakte",
         "metaTitle": "VKontakte targeted ads: setup and management - KEL Studio",
         "metaDescription": "Turnkey targeted advertising on VKontakte: audiences, ads, retargeting, ad labelling and reports. The cost of management is named after the brief.",
@@ -1353,6 +1364,7 @@
       },
       "telegram-ads": {
         "name": "Telegram targeting",
+        "updatedAt": "2026-10-16",
         "title": "Targeted advertising setup in Telegram",
         "metaTitle": "Telegram targeted ads: setup and management - KEL Studio",
         "metaDescription": "Turnkey targeted advertising in Telegram Ads: channels and audiences, ads, labelling, pixel and reports. The cost of management is named after the brief.",
@@ -1427,6 +1439,7 @@
       },
       "yandex-maps": {
         "name": "Yandex Maps",
+        "updatedAt": "2026-10-16",
         "title": "Promotion in Yandex Maps and Yandex Business",
         "metaTitle": "Promotion in Yandex Maps and Yandex Business - KEL Studio",
         "metaDescription": "We set up your organization card in Yandex Business, help improve visibility in Yandex Maps and set up ads: contacts, reviews, photos, call report.",
@@ -1497,6 +1510,7 @@
       },
       "web-apps": {
         "name": "Web applications",
+        "updatedAt": "2026-12-19",
         "title": "Custom web application and service development",
         "metaTitle": "Custom web application development from $20/hour - KEL Studio",
         "metaDescription": "Custom web applications, personal accounts, CRM, SaaS and API integrations. React, Next.js, Node.js. From $20/hour.",
@@ -1553,7 +1567,7 @@
           },
           {
             "q": "Where to start if I only have an idea?",
-            "a": "With task analysis: tell us who will use the service and why. We help describe scenarios, pick the most important and build a first version to test the idea with real users."
+            "a": "Tell us who will use the service and what they need to do. We can start with [MVP development](/services/mvp), choose the core workflow and test the first release with real users."
           },
           {
             "q": "Which technologies do you use?",
@@ -1571,6 +1585,7 @@
       },
       "react-nextjs": {
         "name": "React and Next.js",
+        "updatedAt": "2026-10-18",
         "title": "React and Next.js development: turnkey frontend",
         "metaTitle": "Frontend development on React and Next.js to order - KEL Studio",
         "metaDescription": "Sites and interfaces on React and Next.js: fast server-rendered sites, search-friendly frontend, API and headless CMS integration.",
@@ -1645,6 +1660,7 @@
       },
       "telegram-bots": {
         "name": "Telegram bots",
+        "updatedAt": "2026-10-16",
         "title": "Telegram bot development for business",
         "metaTitle": "Telegram bots for business to order - KEL Studio",
         "metaDescription": "Turnkey Telegram bots: taking requests, catalog, payment, mailings, customer support, CRM and website integrations. Estimate after the brief.",
@@ -1719,6 +1735,7 @@
       },
       "telegram-mini-apps": {
         "name": "Telegram Mini Apps",
+        "updatedAt": "2026-10-18",
         "title": "Telegram Mini Apps development",
         "metaTitle": "Telegram Mini Apps development to order - KEL Studio",
         "metaDescription": "Telegram mini apps: stores, accounts, bookings and services inside the messenger. Integration with a bot, payment, TON and your system.",
@@ -1799,6 +1816,7 @@
       },
       "web3": {
         "name": "Web3 development",
+        "updatedAt": "2026-10-18",
         "title": "Web3 development: smart contracts and dApps",
         "metaTitle": "Web3 development: TON (Tact) and Solidity contracts - KEL Studio",
         "metaDescription": "Web3 projects: smart contracts in Tact for TON and in Solidity for Ethereum, dApps, wallet connection, interfaces. Estimate after the brief.",
@@ -1878,6 +1896,7 @@
       },
       "ai-assistants": {
         "name": "AI assistants",
+        "updatedAt": "2026-10-16",
         "title": "AI assistant development for business",
         "metaTitle": "AI assistant for business to order: development - KEL Studio",
         "metaDescription": "AI assistant for business: chat on your site and in Telegram, answers from your knowledge base, request intake, handoff to a manager. Estimate after the brief.",
@@ -1952,6 +1971,7 @@
       },
       "mcp-servers": {
         "name": "MCP servers",
+        "updatedAt": "2026-10-16",
         "title": "MCP server development for AI assistants",
         "metaTitle": "MCP server development to order - KEL Studio",
         "metaDescription": "MCP server development: we connect AI assistants (Claude, ChatGPT, Cursor) to your CRM, database and internal services. Access rights, tests, launch.",
@@ -2030,6 +2050,7 @@
       },
       "parsing": {
         "name": "Web scraping",
+        "updatedAt": "2026-10-29",
         "title": "Web scraping and data collection to order",
         "metaTitle": "Web scraping and data parsing from $300 - KEL Studio",
         "metaDescription": "Order web scraping: automatic data collection from websites and marketplaces, competitor price monitoring. Export to Excel, a database or an API. From $300.",
@@ -2163,6 +2184,7 @@
       },
       "support": {
         "name": "Website support and improvements",
+        "updatedAt": "2026-10-16",
         "title": "Website technical support and improvements",
         "metaTitle": "Website support, improvements and redesign - KEL Studio",
         "metaDescription": "Website technical support: updates, backups, monitoring, improvements, redesign and moving to another hosting or domain.",
@@ -2230,6 +2252,147 @@
             "a": "Yes. You can set separate tasks: an edit, a feature improvement or a redesign. If edits are needed regularly, monthly support is more convenient."
           }
         ]
+      },
+      "mvp": {
+        "name": "MVP",
+        "updatedAt": "2026-12-19",
+        "title": "End-to-end MVP development",
+        "metaTitle": "MVP Development for Startups and Businesses | KEL Studio",
+        "metaDescription": "Launch an MVP with a working user journey, a prototype, development, testing and analytics. We estimate the cost and timeline after reviewing your project.",
+        "short": "A working first release to test demand, from prototype to launch and analytics.",
+        "lead": "Test your idea with real customers. We build one complete user journey and set up analytics so you can see how many people finish it and where others drop off.",
+        "cta": "Get an MVP estimate",
+        "price": "quoted after review",
+        "term": "estimated after review",
+        "bodyTitle": "What is an MVP and when do you need one?",
+        "body": [
+          "A minimum viable product (MVP) lets you test a specific assumption about customers. For example, would people book a class on their own if the studio gave them a link to available time slots?",
+          "The first release needs a timetable, a way to pick a time and a booking confirmation. The customer reserves a real place and the studio sees the reservation. Memberships, rewards and account settings can wait until you know how people use the booking system.",
+          "In our [guide to launching an MVP](/blog/what-is-mvp), we share how we tested demand for our own service and why the results changed our development plans."
+        ],
+        "formats": {
+          "title": "MVP formats for websites, apps and bots",
+          "items": [
+            {
+              "title": "Website",
+              "text": "To test demand before sales begin, we explain the offer on a [landing page](/services/landing) and collect requests. Your team confirms the first orders manually."
+            },
+            {
+              "title": "Application",
+              "text": "In a [web app](/services/web-apps), customers can see available times, reserve a spot and reschedule. For a mobile MVP we test the entire journey on a phone first."
+            },
+            {
+              "title": "Bot",
+              "text": "If customers already message you on Telegram, a [bot](/services/telegram-bots) can offer times, book a class and send a reminder. A [Mini App](/services/telegram-mini-apps) works well for an interactive calendar."
+            }
+          ]
+        },
+        "includesTitle": "What the project includes",
+        "includes": [
+          "A list of features for the first release and ideas to revisit later",
+          "A clickable prototype of the main screens",
+          "The interface, backend and agreed integrations",
+          "Testing of the core workflow and error handling",
+          "Deployment, analytics events and data collection checks",
+          "Source code, account access and instructions for running the product"
+        ],
+        "fitTitle": "MVPs for startups and established businesses",
+        "fit": [
+          "For a startup, we help test demand by measuring how many people on a waiting list place their first order and how many come back for a second.",
+          "An established business can try a new workflow at one branch. We compare self-service bookings and staff time before and after launch."
+        ],
+        "stepsTitle": "How we develop and launch your MVP",
+        "steps": [
+          {
+            "title": "Choose a hypothesis",
+            "text": "We identify your audience, the action you expect a customer to take and the metric that will guide your next decision."
+          },
+          {
+            "title": "Define the scope",
+            "text": "We map the customer journey and agree on features, integrations, costs and timing for each stage."
+          },
+          {
+            "title": "Build a prototype",
+            "text": "We walk through the screens with you, from the first visit to confirmation, and fix unclear steps."
+          },
+          {
+            "title": "Develop the product",
+            "text": "We build the interface, set up data storage and connect your systems. You can try the product as work progresses."
+          },
+          {
+            "title": "Test the flow",
+            "text": "We test everyday use and edge cases, such as two people trying to reserve the last place at the same time."
+          },
+          {
+            "title": "Launch and measure",
+            "text": "We invite the first group of customers, verify analytics events and show you how to find where people leave the booking flow."
+          }
+        ],
+        "pricing": {
+          "title": "How much does MVP development cost?",
+          "lead": "We estimate the price and timeline after reviewing your project. The estimate separates essential work from features you can postpone, so you can choose what goes into the first release.",
+          "factorsTitle": "What affects the quote",
+          "factors": [
+            {
+              "title": "User roles",
+              "text": "Customers, managers and partners may each need their own screens and access permissions."
+            },
+            {
+              "title": "Integrations",
+              "text": "Connecting a CRM, payments and a calendar takes work to keep records in sync and handle outages."
+            },
+            {
+              "title": "Platforms",
+              "text": "The devices you need to support and any app store releases affect the estimate."
+            }
+          ],
+          "examplesTitle": "Two ways to test online booking",
+          "examples": [
+            {
+              "title": "Test demand",
+              "text": "The customer picks a time and leaves a phone number. A staff member checks the schedule and confirms the booking manually."
+            },
+            {
+              "title": "Test automation",
+              "text": "The service checks live availability in your scheduling system, reserves a place and sends confirmation immediately."
+            }
+          ],
+          "note": "If you already have a launch date in mind, include it in your request. We can suggest a scope that fits the time available."
+        },
+        "faq": [
+          {
+            "q": "How much does it cost to develop an MVP?",
+            "a": "We quote after reviewing your project. We ask what the first customer needs to do, what data the product uses and which systems it connects to. You receive a breakdown by stage."
+          },
+          {
+            "q": "How long does it take to build an MVP?",
+            "a": "We estimate the timeline after reviewing the scope. It depends on the number of screens, API availability and testing needs. We agree on demo dates and a launch date before development starts."
+          },
+          {
+            "q": "How does an MVP differ from a prototype?",
+            "a": "A prototype lets you try the screens to check whether the interface makes sense. An MVP delivers a real outcome. For example, choosing a time creates a booking in the schedule."
+          },
+          {
+            "q": "What does end-to-end MVP development include?",
+            "a": "We define a workflow and success metric, create a prototype, design, build and test the MVP, launch it, set up analytics and hand over the code and access."
+          },
+          {
+            "q": "Can you build an MVP for a mobile app?",
+            "a": "Yes. We first check which phone features you need. A mobile web app often works for bookings. If you need offline access or device features, we can estimate a dedicated app."
+          },
+          {
+            "q": "Who owns the source code?",
+            "a": "You do. After launch we hand over the repository and access to the server and connected services. We specify the handover terms in the contract."
+          },
+          {
+            "q": "Can the MVP grow into a full product?",
+            "a": "Yes. Analytics and user feedback help us choose the next workflow. We can add payments, roles or integrations and prepare the service for more traffic as it grows."
+          },
+          {
+            "q": "What do you need from us to start?",
+            "a": "Tell us who your customers are, what they need to do and how they do it today. Share examples if available, plus any budget or timing constraints. You can start without a formal specification."
+          }
+        ]
       }
     },
     "hub": {
@@ -2249,7 +2412,7 @@
         },
         "apps": {
           "title": "Applications and bots",
-          "text": "Web applications, frontend, Telegram bots and mini apps, Web3: for tasks where a site alone is not enough."
+          "text": "We build MVPs to test demand, web applications, frontend interfaces, Telegram bots, Mini Apps and Web3 products."
         },
         "ai": {
           "title": "AI and automation",

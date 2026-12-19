@@ -16,7 +16,7 @@ import { getDictionary } from "@/lib/dictionary";
 import { withLang, type Lang, type PathPair } from "@/lib/lang";
 import { languageAlternates } from "@/lib/pageMetadata";
 import { faqNode, graph, webPageNode } from "@/lib/schema";
-import { SITE_TEXT } from "@/lib/site";
+import { PAGE_UPDATED, SITE_TEXT } from "@/lib/site";
 
 // The home page of a language. The routes in app/(ru)/page.tsx and
 // app/(en)/en/page.tsx only say which one it is.
@@ -31,7 +31,7 @@ export default function HomeRoute({ lang }: { lang: Lang }) {
   // The questions in the FAQ section of the home page, as the page shows them.
   const structuredData = graph(
     [
-      webPageNode({ path, name: title, description, lang }),
+      webPageNode({ path, name: title, description, lang, modified: PAGE_UPDATED.home }),
       faqNode(
         path,
         getDictionary(lang).faq.items.map((item) => ({ q: item.question, a: item.answer }))

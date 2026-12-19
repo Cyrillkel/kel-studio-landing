@@ -8,11 +8,15 @@ export const INDEXABLE = true;
 export const SITE_URL = "https://kel.agency";
 export const SITE_NAME = "KEL Studio";
 
-// When the text or structure of the pages last changed, for <lastmod> in the
-// sitemap. Set by hand: bump it when a page's content changes. A build-time
-// date would claim every page changed on every deploy, and search engines then
-// stop trusting the field.
-export const CONTENT_UPDATED = "2026-11-04";
+// Substantive page edits, shared by the sitemap and WebPage markup.
+// Service dates live with the localized copy, article dates in front matter.
+export const PAGE_UPDATED = {
+  home: "2026-12-19",
+  services: "2026-12-19",
+  prices: "2026-12-19",
+  siteCheck: "2026-10-20",
+  pulse: "2026-11-01",
+} as const;
 
 // The home page's title and description in each language: the <title> and meta
 // tags (lib/pageMetadata.ts) and the
@@ -32,7 +36,7 @@ export const SITE_TEXT: Record<Lang, { title: string; description: string }> = {
 export const SITE_TITLE = SITE_TEXT.ru.title;
 export const SITE_DESCRIPTION = SITE_TEXT.ru.description;
 
-export const CONTACT_EMAIL = "info@kel.agency";
+export const CONTACT_EMAIL = "kelstudio.web@gmail.com";
 export const TELEGRAM_URL = "https://t.me/io112";
 // The studio's Telegram channel (blog author block, blog footer, structured data).
 export const TELEGRAM_CHANNEL_URL = "https://t.me/kel_studio";

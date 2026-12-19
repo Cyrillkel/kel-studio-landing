@@ -50,6 +50,7 @@ export default function ServiceRoute({ lang, urlSlug }: { lang: Lang; urlSlug: s
         name: page.metaTitle,
         description: page.metaDescription,
         lang,
+        modified: page.updatedAt,
         breadcrumb: true,
         aboutId: serviceNode(slug, lang)["@id"] as string,
       }),

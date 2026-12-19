@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { INDEXABLE, SITE_NAME, SITE_TEXT, SITE_URL, VERIFICATION } from "./site";
-import { withLang, type Lang, type PathPair } from "./lang";
+import { DEFAULT_LANG, withLang, type Lang, type PathPair } from "./lang";
 
 export const OG_LOCALE: Record<Lang, string> = { ru: "ru_RU", en: "en_US" };
 
@@ -8,16 +8,12 @@ export const OG_LOCALE: Record<Lang, string> = { ru: "ru_RU", en: "en_US" };
 // and app/(en)/en/opengraph-image.tsx).
 export const ogImagePath = (lang: Lang) => withLang("/opengraph-image", lang);
 
-// Who gets the page when their language is neither Russian nor English. Anyone who
-// is not on the Russian version is more likely to read English than Russian.
-const X_DEFAULT: Lang = "en";
-
 // The hreflang links of a page that exists in both languages: each version points at
 // both (itself too), and x-default names the fallback. Null for a page with one version
 // only, which has nothing to link to.
 export function hreflangPaths(paths: Partial<PathPair>): Record<string, string> | null {
   if (!paths.ru || !paths.en) return null;
-  return { ru: paths.ru, en: paths.en, "x-default": paths[X_DEFAULT]! };
+  return { ru: paths.ru, en: paths.en, "x-default": paths[DEFAULT_LANG] };
 }
 
 // The canonical address of a page and, when it exists in both languages, its hreflang links.

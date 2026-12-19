@@ -49,7 +49,7 @@ Russian is the main language and lives at the root, so the addresses that are al
 - **Addresses.** `/services/vizitka` has the English address `/en/services/business-card-website`; four services have different English addresses (`SERVICE_SLUG_EN` in `lib/services.ts`, change one there and add a redirect in `next.config.ts` once the old one has been indexed). Blog articles have the same slug in both languages.
 - **Texts.** `locales/ru.json` and `locales/en.json` have the same keys (`tools/i18n-check/check_keys.py` checks it). Each language has its own i18next instance with its dictionary inlined (`lib/i18n/`, `components/I18nProviderRu.tsx`, `components/I18nProviderEn.tsx`), so a page ships only its own language. Server code reads texts with `getDictionary(lang)` from `lib/dictionary.ts`; never import that file in a client component, it would pull both dictionaries into the bundle.
 - **Links in texts** (locale strings and articles) are always written the Russian way: `[text](/services/vizitka)`, `/blog/slug`, `/#contact`. `localizePath` in `lib/routes.ts` turns them into the right address for the page's language, and `alternatePath` finds the same page in the other language for the switcher.
-- **Search engines.** Every page has a canonical link to itself and `hreflang` links for `ru`, `en` and `x-default` (`lib/pageMetadata.ts`; `X_DEFAULT` says which version `x-default` points to), and the sitemap lists both versions with their alternates. There is no redirect by `Accept-Language`: one address always gives one language.
+- **Search engines.** Every page has a canonical link to itself and `hreflang` links for `ru`, `en` and `x-default` (`lib/pageMetadata.ts`; `x-default` follows the Russian `DEFAULT_LANG` in `lib/lang.ts`), and the sitemap lists both versions with their alternates. There is no redirect by `Accept-Language`: one address always gives one language.
 - **Prices.** The English pages show dollars: the ruble price list divided by `RUB_PER_USD` (`lib/services.ts`, currently 100, so 20,000 RUB reads $200). The figures in `locales/en.json`, the blog and the structured data have to agree with it: run `tools/i18n-check/check_prices.py` after any price change.
 - **404.** Next.js cannot give each root layout its own `not-found` page, so there is one `app/global-not-found.tsx` (enabled by `experimental.globalNotFound` in `next.config.ts`). It holds both languages and a small script in `<head>` shows the one that matches the address.
 - **Fonts.** `lib/fonts.ru.ts` loads Latin and Cyrillic, `lib/fonts.en.ts` Latin only. Do not import `fonts.ru` from anything the English pages share (the 404 page uses `fonts.en` for this reason): the build would add the Cyrillic preloads to every page.
@@ -58,7 +58,7 @@ To add a page type, write its route module in `components/routes/`, add a thin `
 
 ## Content
 
-**Services.** The list and order live in `lib/services.ts` (`SERVICE_SLUGS`, `SERVICE_CONFIG`); the text of each page is in `locales/*.json` under `servicePages.items.<slug>`. To add a service: add the slug and its config, add a scene to `components/services/ServiceIllustration.tsx`, write the copy in both locale files (English prices in dollars), then bump `CONTENT_UPDATED` in `lib/site.ts`.
+**Services.** The list and order live in `lib/services.ts` (`SERVICE_SLUGS`, `SERVICE_CONFIG`); the text of each page is in `locales/*.json` under `servicePages.items.<slug>`. To add a service: add the slug and its config, add a scene to `components/services/ServiceIllustration.tsx`, write the copy and set `updatedAt` in both locale files (English prices in dollars). Update the dates of any affected listings in `PAGE_UPDATED` in `lib/site.ts`.
 
 **Blog.** One Markdown file per article in `content/blog/<slug>.md` (Russian) and `content/blog/en/<slug>.md` (English); the file name is the URL, and the same name in both folders is what ties the two versions together. An article without an English file simply does not appear on the English pages. The file starts with a front matter block of `key: value` lines between two `---` lines (the English file has the same keys and the same `category`, `date`, `service` and `related`; only `title`, `description` and `query` are translated):
 
@@ -68,7 +68,7 @@ To add a page type, write its route module in `components/routes/`, add a thin `
 | `category` | `sites`, `seo`, `ads` or `apps` |
 | `date`, `updated` | `YYYY-MM-DD`; `updated` defaults to `date` |
 | `service` | Slug of the service page the article leads to |
-| `related` | Comma-separated slugs of neighbouring articles |
+| `related` | Comma-separated slugs of neighbouring articles. Include the Russian path of the selected service to link it alongside the articles |
 | `query` | Main search query (for reference only) |
 | `draft` | `true` keeps the article out of the build, the list and the sitemap |
 
@@ -76,7 +76,7 @@ To add a page type, write its route module in `components/routes/`, add a thin `
 
 **Privacy policy.** Plain HTML in `content/privacy.html`; `content/privacy.en.html` is its English translation (the Russian text prevails, and the English page says so). After editing either, bump `POLICY_UPDATED` in `lib/privacy.ts`. The files must be committed: the site is built from the repository, and an empty file makes that language's page `noindex` and drops it from the sitemap. `tools/i18n-check/check_privacy.py` compares the two files clause by clause.
 
-**Dates.** `CONTENT_UPDATED` in `lib/site.ts` is the `lastmod` of the pages in the sitemap. Set it by hand when content changes.
+**Dates.** Sitemap `lastmod` and JSON-LD `dateModified` share the same source. Set `updatedAt` on the service in each edited locale, `updated` in article front matter, `POLICY_UPDATED` for the privacy policy and `PAGE_UPDATED` in `lib/site.ts` for the other pages. The blog index uses the latest article edit for that language.
 
 ## Theme
 
@@ -92,7 +92,7 @@ Large soft gradients between the dark page colors can show as stripes and rings 
 
 `POST /api/contact` validates the request with the same rules as the form (`lib/contactSchema.ts`) and delivers the lead through two independent channels:
 
-- Telegram bot: needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Since November 2026 the server cannot reach `api.telegram.org`, so production sets `TELEGRAM_API_BASE` to our relay on Cloudflare Workers (`../tools/telegram-relay/`); kel-pulse uses the same variable.
+- Telegram bot: needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Since November 2026 the server cannot reach `api.telegram.org`, so production sets `TELEGRAM_API_BASE` to our relay on Cloudflare Workers (`../tools/telegram-relay/`); kel-pulse uses the same variable. The site rotates DNS addresses on retries and checks the Bot API message ID. Once email succeeds, Telegram retries can continue in memory for up to two minutes from submission.
 - Email through the Resend HTTPS API: needs `RESEND_API_KEY`, `LEADS_EMAIL_TO` and `LEADS_EMAIL_FROM`.
 
 A channel with missing variables is skipped; if no channel delivers, the endpoint answers 502. Spam protection needs no captcha: a hidden honeypot field, a minimum fill time, a limit on links in the message, and a per-IP rate limit kept in memory (one server instance). Set the variables in `.env.local` for local runs and in the server environment in production; never commit them.

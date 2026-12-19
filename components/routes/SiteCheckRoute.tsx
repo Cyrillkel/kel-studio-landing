@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import SiteCheckPage from "@/components/sitecheck/SiteCheckPage";
 import { getDictionary } from "@/lib/dictionary";
 import { withLang, type Lang, type PathPair } from "@/lib/lang";
+import { PAGE_UPDATED } from "@/lib/site";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { breadcrumbNode, faqNode, graph, webPageNode } from "@/lib/schema";
 import { SITE_CHECK_PATH } from "@/lib/sitecheck";
@@ -21,7 +22,7 @@ export default function SiteCheckRoute({ lang }: { lang: Lang }) {
   const path = siteCheckPaths[lang];
   const structuredData = graph(
     [
-      webPageNode({ path, name: page.metaTitle, description: page.metaDescription, lang, breadcrumb: true }),
+      webPageNode({ path, name: page.metaTitle, description: page.metaDescription, lang, breadcrumb: true, modified: PAGE_UPDATED.siteCheck }),
       breadcrumbNode(path, [
         { name: dict.servicePages.common.breadcrumbHome, path: withLang("/", lang) },
         { name: page.crumb, path },

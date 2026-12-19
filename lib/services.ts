@@ -31,6 +31,8 @@ export const SERVICE_SLUGS = [
   // Data and support
   "parsing",
   "support",
+  // Shown under applications. Keep existing ItemList positions stable.
+  "mvp",
 ] as const;
 
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
@@ -45,8 +47,7 @@ type ServiceConfig = {
   // A starting price in rubles for the Service markup (the same figure the
   // price list on the home page shows). Null when the price depends on the task.
   priceFrom: number | null;
-  // "HUR" when the price is per hour (web applications).
-  priceUnit?: "HUR";
+  priceUnit?: "HUR" | "MON";
   // Indexes into portfolio.items: our own projects shown as examples.
   cases: readonly number[];
   // Services that go together with this one, shown at the bottom of the page.
@@ -60,7 +61,7 @@ export const SERVICE_CONFIG: Record<ServiceSlug, ServiceConfig> = {
   ecommerce: { group: "sites", menu: true, priceFrom: 150000, cases: [2], related: ["wordpress", "react-nextjs", "parsing", "vk-ads"] },
   wordpress: { group: "sites", menu: false, priceFrom: null, cases: [6], related: ["corporate", "vizitka", "support", "seo-audit"] },
   design: { group: "sites", menu: true, priceFrom: 20000, cases: [1, 2, 3], related: ["landing", "vizitka", "corporate", "web-apps"] },
-  seo: { group: "promotion", menu: true, priceFrom: 20000, cases: [], related: ["seo-audit", "yandex-direct", "google-ads", "yandex-maps"] },
+  seo: { group: "promotion", menu: true, priceFrom: 20000, priceUnit: "MON", cases: [], related: ["seo-audit", "yandex-direct", "google-ads", "yandex-maps"] },
   "seo-audit": { group: "promotion", menu: false, priceFrom: null, cases: [], related: ["seo", "support", "yandex-direct", "corporate"] },
   "yandex-direct": { group: "promotion", menu: true, priceFrom: 20000, cases: [], related: ["google-ads", "vk-ads", "landing", "seo"] },
   "google-ads": { group: "promotion", menu: false, priceFrom: null, cases: [], related: ["yandex-direct", "vk-ads", "landing", "seo"] },
@@ -68,6 +69,7 @@ export const SERVICE_CONFIG: Record<ServiceSlug, ServiceConfig> = {
   "telegram-ads": { group: "promotion", menu: false, priceFrom: null, cases: [], related: ["vk-ads", "telegram-bots", "yandex-direct", "google-ads"] },
   "yandex-maps": { group: "promotion", menu: false, priceFrom: null, cases: [], related: ["seo", "yandex-direct", "vizitka", "seo-audit"] },
   "web-apps": { group: "apps", menu: true, priceFrom: 2000, priceUnit: "HUR", cases: [7, 11, 10], related: ["react-nextjs", "telegram-mini-apps", "web3", "mcp-servers"] },
+  mvp: { group: "apps", menu: true, priceFrom: null, cases: [], related: ["web-apps", "telegram-bots", "telegram-mini-apps", "design"] },
   "react-nextjs": { group: "apps", menu: false, priceFrom: null, cases: [7, 8, 9], related: ["web-apps", "web3", "telegram-mini-apps", "corporate"] },
   "telegram-bots": { group: "apps", menu: true, priceFrom: null, cases: [], related: ["telegram-ads", "telegram-mini-apps", "ai-assistants", "parsing"] },
   "telegram-mini-apps": { group: "apps", menu: false, priceFrom: null, cases: [11], related: ["telegram-bots", "react-nextjs", "web3", "telegram-ads"] },
@@ -127,6 +129,7 @@ export const slugsOf = (group: ServiceGroup) =>
 
 // The words of one service page, as they sit in the locale files.
 export type ServiceCopy = {
+  updatedAt: string;
   // Short label for menus and cards.
   name: string;
   // The h1: built around the main search query of the page.
@@ -142,9 +145,12 @@ export type ServiceCopy = {
   term: string;
   bodyTitle: string;
   body: string[];
+  formats?: { title: string; items: { title: string; text: string }[] };
+  includesTitle?: string;
   includes: string[];
   fitTitle: string;
   fit: string[];
+  stepsTitle?: string;
   steps: { title: string; text: string }[];
   // Only on some pages: what the price is made of and sample prices, for the
   // "how much does it cost" searches.
@@ -154,7 +160,7 @@ export type ServiceCopy = {
     factorsTitle: string;
     factors: { title: string; text: string }[];
     examplesTitle: string;
-    examples: { title: string; price: string; text: string }[];
+    examples: { title: string; price?: string; text: string }[];
     note: string;
   };
   faq: { q: string; a: string }[];

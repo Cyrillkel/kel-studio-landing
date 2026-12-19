@@ -57,6 +57,7 @@ export default function BlogPostRoute({ lang, slug }: { lang: Lang; slug: string
   const home = withLang("/", lang);
   const path = blogPath(slug, lang);
   const service = dict.servicePages.items[post.service];
+  const relatedService = post.related.includes(servicePath(post.service));
   const all = getPosts(lang).filter((p) => p.slug !== slug);
   // Neighbours named in the article first, then others from the same category.
   const more = [
@@ -164,9 +165,16 @@ export default function BlogPostRoute({ lang, slug }: { lang: Lang; slug: string
               </div>
             </article>
 
-            {more.length > 0 && (
+            {(more.length > 0 || relatedService) && (
               <section className="mx-auto w-full max-w-7xl px-5 pb-24 sm:px-6">
-                <h2 className="blog-heading text-2xl font-bold">{blog.more}</h2>
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2 className="blog-heading text-2xl font-bold">{blog.more}</h2>
+                  {relatedService && (
+                    <Link href={servicePath(post.service, lang)} className="blog-link underline underline-offset-4">
+                      {service.title}
+                    </Link>
+                  )}
+                </div>
                 <ul className="mt-8 grid gap-6 md:grid-cols-3">
                   {more.map((p) => (
                     <li key={p.slug}>

@@ -183,10 +183,26 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               </div>
             </div>
 
+            {page.formats && (
+              <div className="mx-auto mt-16 max-w-page">
+                <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">{page.formats.title}</h2>
+                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                  {page.formats.items.map((format) => (
+                    <div key={format.title} className="service-card rounded-2xl border border-white/10 bg-white/3 p-6">
+                      <h3 className="font-heading text-lg font-bold text-white">{format.title}</h3>
+                      <p className="mt-2 leading-relaxed text-gray-300">
+                        <RichText text={format.text} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mx-auto mt-16 grid max-w-page gap-12 md:grid-cols-2 md:gap-16">
               <div>
                 <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-                  {t("servicePages.common.includesTitle")}
+                  {page.includesTitle ?? t("servicePages.common.includesTitle")}
                 </h2>
                 <ul className="service-list mt-8 space-y-4">
                   {page.includes.map((item) => (
@@ -230,7 +246,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           <section className="relative isolate overflow-hidden px-5 py-16 sm:px-6 md:py-24 fade-top [--from:var(--band)] [--to:var(--page)]">
             <div className="mx-auto max-w-page">
               <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-                {t("servicePages.common.stepsTitle")}
+                {page.stepsTitle ?? t("servicePages.common.stepsTitle")}
               </h2>
               <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {page.steps.map((step, index) => (
@@ -285,7 +301,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                             <h4 className="font-heading font-bold text-white">{example.title}</h4>
-                            <span className="font-semibold whitespace-nowrap text-violet-400">{example.price}</span>
+                            {example.price && <span className="font-semibold whitespace-nowrap text-violet-400">{example.price}</span>}
                           </div>
                           <p className="mt-2 leading-relaxed text-gray-300">{example.text}</p>
                         </div>

@@ -21,7 +21,7 @@ export { BLOG_PATH, blogPath } from "./blog-path";
 //   updated      last substantive edit, YYYY-MM-DD (defaults to date)
 //   service      the service page the article leads to (a SERVICE_SLUGS value)
 //   query        the main search query, for our own reference
-//   related      comma-separated slugs of neighbouring articles
+//   related      comma-separated article slugs and optionally the service path
 //   draft        "true" keeps the article out of the build, the list and the sitemap
 // File access is written out for each folder (rather than looked up in a table): the
 // build traces which files a page can read from the shape of path.join(process.cwd(),

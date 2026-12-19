@@ -1,7 +1,6 @@
 import { getDictionary } from "./dictionary";
 import {
   CONTACT_EMAIL,
-  CONTENT_UPDATED,
   PHONE_URL,
   SITE_NAME,
   SITE_TEXT,
@@ -101,7 +100,7 @@ export function webPageNode({
   name,
   description,
   lang = "ru",
-  modified = CONTENT_UPDATED,
+  modified,
   type = "WebPage",
   breadcrumb = false,
   aboutId = ORG_ID,
@@ -111,7 +110,7 @@ export function webPageNode({
   name: string;
   description: string;
   lang?: Lang;
-  modified?: string;
+  modified: string | undefined;
   type?: string;
   breadcrumb?: boolean;
   // What the page is about (the company by default) and its main entity.
@@ -172,7 +171,7 @@ function serviceRef(slug: ServiceSlug, lang: Lang): Node {
 }
 
 // "From N", as the page states it: rubles on the Russian pages, dollars (at the
-// rate in lib/services.ts) on the English ones. Hourly rates carry their unit.
+// rate in lib/services.ts) on the English ones. Rates carry their unit.
 export function priceSpecification(slug: ServiceSlug, lang: Lang = "ru"): Node | null {
   const { priceFrom, priceUnit } = SERVICE_CONFIG[slug];
   if (!priceFrom) return null;
@@ -183,10 +182,20 @@ export function priceSpecification(slug: ServiceSlug, lang: Lang = "ru"): Node |
     : { "@type": "PriceSpecification", priceCurrency, minPrice };
 }
 
+function serviceOffer(slug: ServiceSlug, lang: Lang): Node {
+  const price = priceSpecification(slug, lang);
+  return {
+    "@type": "Offer",
+    url: pageUrl(servicePath(slug, lang)),
+    ...(price
+      ? { priceCurrency: price.priceCurrency, priceSpecification: price }
+      : { description: getDictionary(lang).servicePages.items[slug].price }),
+  };
+}
+
 export function serviceNode(slug: ServiceSlug, lang: Lang = "ru"): Node {
   const copy = getDictionary(lang).servicePages.items[slug];
   const url = pageUrl(servicePath(slug, lang));
-  const price = priceSpecification(slug, lang);
   return {
     "@type": "Service",
     "@id": `${url}#service`,
@@ -198,9 +207,7 @@ export function serviceNode(slug: ServiceSlug, lang: Lang = "ru"): Node {
     provider: { "@id": ORG_ID },
     ...(lang === "ru" ? { areaServed: russia } : {}),
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    ...(price
-      ? { offers: { "@type": "Offer", url, priceCurrency: lang === "en" ? "USD" : "RUB", priceSpecification: price } }
-      : {}),
+    offers: serviceOffer(slug, lang),
   };
 }
 
@@ -219,25 +226,16 @@ export function serviceListNode(path: string, lang: Lang = "ru"): Node {
   };
 }
 
-// The price list on /prices: the same figures the table shows.
+// The price table and the services quoted after a brief, as listed on /prices.
 export function priceListNode(path: string, slugs: readonly ServiceSlug[], lang: Lang = "ru"): Node {
   return {
     "@type": "OfferCatalog",
     "@id": `${pageUrl(path)}#prices`,
     name: getDictionary(lang).servicePages.pricesPage.tableTitle,
-    itemListElement: slugs.flatMap((slug) => {
-      const price = priceSpecification(slug, lang);
-      return price
-        ? [
-            {
-              "@type": "Offer",
-              itemOffered: serviceRef(slug, lang),
-              priceCurrency: lang === "en" ? "USD" : "RUB",
-              priceSpecification: price,
-            },
-          ]
-        : [];
-    }),
+    itemListElement: slugs.map((slug) => ({
+      ...serviceOffer(slug, lang),
+      itemOffered: serviceRef(slug, lang),
+    })),
   };
 }
 

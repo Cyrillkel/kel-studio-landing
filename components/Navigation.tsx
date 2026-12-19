@@ -219,7 +219,7 @@ export default function Navigation() {
                       : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-popover p-2 shadow-2xl shadow-shade/60">
+                  <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-popover p-2 shadow-2xl shadow-shade/60">
                     {MENU_SLUGS.map((slug) => (
                       <Link
                         key={slug}

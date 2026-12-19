@@ -68,6 +68,37 @@ function Ecommerce({ grad }: SceneProps) {
   );
 }
 
+// A wireframe becomes a working screen, then a completed booking.
+function Mvp({ grad }: SceneProps) {
+  return (
+    <>
+      <rect data-draw x="16" y="51" width="76" height="116" rx="12" className="stroke-white/22" />
+      <path data-draw d="M29 66h50v38H29z M29 66l50 38M79 66l-50 38M29 120h48M29 132h32" className="stroke-white/22" />
+      <rect data-draw x="29" y="143" width="32" height="10" rx="5" />
+      <path data-draw d="M99 110h15l-5-5m5 5-5 5" />
+      <rect data-draw x="122" y="24" width="100" height="172" rx="16" />
+      <path data-draw d="M160 35h24M138 56h46M138 68h28" className="stroke-white/22" />
+      {[0, 1, 2].map((row) => (
+        <g key={row}>
+          {[0, 1, 2, 3].map((col) => (
+            <rect key={col} data-pop x={138 + col * 18} y={84 + row * 18} width="13" height="13" rx="3"
+              fill={grad} fillOpacity={row === 1 && col === 2 ? 1 : 0.18} stroke="none" />
+          ))}
+        </g>
+      ))}
+      <rect data-draw x="138" y="150" width="67" height="22" rx="11" fill={grad} fillOpacity={0.15} />
+      <path data-draw d="M165 161h13l-4-4m4 4-4 4" />
+      <path data-draw d="M229 110h14l-5-5m5 5-5 5" className="stroke-white/22" />
+      <g data-float>
+        <circle data-draw cx="278" cy="110" r="26" fill={grad} fillOpacity={0.12} />
+        <path data-draw d="M266 110l8 8 16-17" strokeWidth="4" />
+        <circle data-pop cx="265" cy="67" r="4" fill={grad} stroke="none" />
+        <circle data-pop cx="297" cy="153" r="3" fill={grad} stroke="none" />
+      </g>
+    </>
+  );
+}
+
 function WebApps({ grad }: SceneProps) {
   return (
     <>
@@ -576,6 +607,7 @@ const SCENES: Record<ServiceSlug, (props: SceneProps) => React.ReactElement> = {
   "telegram-ads": TelegramAds,
   "yandex-maps": YandexMaps,
   "web-apps": WebApps,
+  mvp: Mvp,
   "react-nextjs": ReactNext,
   "telegram-bots": TelegramBots,
   "telegram-mini-apps": MiniApps,

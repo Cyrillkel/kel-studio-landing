@@ -3,14 +3,15 @@ title: MVP in development: what it is and how to launch a first version
 description: What an MVP is in software development: how it differs from a prototype, what to put in it, what a first version costs and how to tell whether the idea works.
 category: apps
 date: 2026-11-15
-service: web-apps
+updated: 2026-12-19
+service: mvp
 query: mvp in software development
-related: telegram-bot-for-business, what-is-a-landing-page, yandex-metrika-goals
+related: /services/mvp, telegram-bot-for-business, what-is-a-landing-page, yandex-metrika-goals
 ---
 
 An MVP (minimum viable product) is the first working version of a service: it solves one main task for the user and lets you test the idea on real people at the lowest cost. In development, the MVP sits between the idea and the full product: first you find out whether people need the service, and only then invest in everything else.
 
-The term was popularised by Eric Ries in The Lean Startup (2011). By his definition, an MVP is the version of a product that gives the team the most validated knowledge about customers for the least effort. Below we cover how an MVP differs from a prototype, what kinds of first versions there are, how to go through the stages and what it costs. At the end there is an example from our own work: how the first version of a free tool changed our plan. If you already have an idea and need an estimate, see our [web application development](/services/web-apps) page.
+The term was popularised by Eric Ries in The Lean Startup (2011). By his definition, an MVP is the version of a product that gives the team the most validated knowledge about customers for the least effort. Below we cover how an MVP differs from a prototype, what kinds of first versions there are, how to go through the stages and what it costs. At the end there is an example from our own work: how the first version of a free tool changed our plan. If you already have an idea and need an estimate, see how we handle [MVP development](/services/mvp).
 
 ## Why a business needs an MVP
 
@@ -123,4 +124,4 @@ The check runs on the same engine as the bot, so the new part did not have to be
 - Where the first users will come from and how many you expect.
 - The budget and the date you need the result by.
 
-With this list, a developer can propose the shortest version that tests the idea. If you want to discuss yours, write to us through the [web application development](/services/web-apps) page: we will review the task and give an estimate by stage. For services inside the messenger, see [Telegram bot development](/services/telegram-bots).
+With this list, a developer can propose the shortest version that tests the idea. To [discuss your MVP](/services/mvp), send us a description of your idea. We will review the scope and estimate each stage. For products with a customer portal and a custom API, see [web application development](/services/web-apps). For services inside the messenger, see [Telegram bot development](/services/telegram-bots).
