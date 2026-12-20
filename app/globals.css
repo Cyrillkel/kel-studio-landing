@@ -92,15 +92,10 @@
   --scroll-thumb-hover: rgb(255 255 255 / 0.32);
   --scroll-thumb-thin: rgb(255 255 255 / 0.2);
 
-  /* The brand gradient in the drawn illustrations and the atom. */
+  /* The brand gradient in the drawn illustrations. */
   --brand-1: #22d3ee;
   --brand-2: #a78bfa;
   --brand-3: #e879f9;
-  --atom-1: #818cf8;
-  --atom-2: #e879f9;
-  --atom-3: #22d3ee;
-  --atom-core: #67e8f9;
-  --atom-core-soft: #a5f3fc;
 
   /* Long texts: the blog and the privacy policy. */
   --doc-heading: #ffffff;
@@ -177,11 +172,6 @@
   --brand-1: #0891b2;
   --brand-2: #7c3aed;
   --brand-3: #c026d3;
-  --atom-1: #6366f1;
-  --atom-2: #c026d3;
-  --atom-3: #0891b2;
-  --atom-core: #0891b2;
-  --atom-core-soft: #06b6d4;
 
   --doc-heading: #0e0e14;
   --doc-strong: #1f2430;
