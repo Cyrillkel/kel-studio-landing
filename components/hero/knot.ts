@@ -47,6 +47,8 @@ export function createKnot(canvas: HTMLCanvasElement, context: WebGL2RenderingCo
   }
 
   function move(event: PointerEvent) {
+    // A swipe sends pointermove before the browser takes over scrolling.
+    if (event.pointerType !== "mouse") return;
     const rect = canvas.getBoundingClientRect();
     const x = 2 * (event.clientX - rect.left) / rect.width - 1;
     const y = 2 * (event.clientY - rect.top) / rect.height - 1;
@@ -61,8 +63,8 @@ export function createKnot(canvas: HTMLCanvasElement, context: WebGL2RenderingCo
     targetFocus = 0;
   }
 
-  function release(event: PointerEvent) {
-    if (event.pointerType === "touch") reset();
+  function leave(event: PointerEvent) {
+    if (event.pointerType === "mouse") reset();
   }
 
   function draw(now: number) {
@@ -97,19 +99,17 @@ export function createKnot(canvas: HTMLCanvasElement, context: WebGL2RenderingCo
       resize();
       observer.observe(canvas);
       window.addEventListener("pointermove", move, { passive: true });
-      window.addEventListener("pointerup", release);
-      window.addEventListener("pointercancel", reset);
+      window.addEventListener("pointercancel", leave);
       window.addEventListener("blur", reset);
-      document.documentElement.addEventListener("pointerleave", reset);
+      document.documentElement.addEventListener("pointerleave", leave);
       frame = requestAnimationFrame(draw);
     } else {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", release);
-      window.removeEventListener("pointercancel", reset);
+      window.removeEventListener("pointercancel", leave);
       window.removeEventListener("blur", reset);
-      document.documentElement.removeEventListener("pointerleave", reset);
+      document.documentElement.removeEventListener("pointerleave", leave);
       reset();
     }
   }

@@ -207,6 +207,12 @@
     background: var(--page);
     color: var(--color-white);
   }
+
+  /* Keep negative snow layers above each section's paint and behind its content. */
+  [data-snow] {
+    position: relative;
+    isolation: isolate;
+  }
 }
 
 /* ---------------------------------------------------------------------------

@@ -1,16 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
-// Slow falling snow over the whole page (lib/holiday.ts). One canvas fixed over the page
-// with pointer-events: none, so it never takes a click. Flakes are a few pixels across, fall
-// at about 20-45 px a second and sway from side to side: a quiet snowfall, not a blizzard.
-// Bigger flakes fall faster, which reads as depth. The number of flakes follows the screen
-// area, so a phone gets fewer than a monitor. A flake is a soft dot drawn once into a small
-// sprite and stamped with drawImage, far cheaper than a gradient per flake per frame.
-// The colour is --snowflake (app/globals.css): white on the dark theme, grey-blue on the
-// light one, where white snow would not show.
-
+// Each opaque section needs its own background. Share one set of flakes
+// across the visible sections so they cross the seams without restarting.
 type Flake = {
   x: number;
   y: number;
@@ -27,18 +21,17 @@ const MIN_FLAKES = 24;
 const MAX_FLAKES = 80;
 const WIND = 4; // px per second to the right, so the snow drifts a little
 
-function makeFlake(width: number, height: number, anywhere: boolean): Flake {
+function makeFlake(width: number, height: number): Flake {
   const r = 1 + Math.random() ** 2 * 2; // 1-3 px, most of them small
   return {
     x: Math.random() * width,
-    // The first flakes are spread over the screen; later ones start above it.
-    y: anywhere ? Math.random() * height : -10 - Math.random() * 40,
+    y: Math.random() * height,
     r,
     speed: 12 + r * 8 + Math.random() * 8,
     sway: 6 + Math.random() * 18,
     freq: 0.12 + Math.random() * 0.22,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.45 + Math.random() * 0.5,
+    alpha: 0.22 + Math.random() * 0.34,
   };
 }
 
@@ -68,12 +61,37 @@ function makeSprite(): HTMLCanvasElement {
 }
 
 export default function Snowfall() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    const content = document.getElementById("smooth-content");
+    if (!content) return;
+
+    // Sectioned pages, and the single main surface on blog and legal pages.
+    const surfaces = content.querySelectorAll<HTMLElement>(
+      ":scope > main > section, :scope > main > footer, :scope > div > main, :scope > div > footer"
+    );
+    const layers = new Map<Element, CanvasRenderingContext2D>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) {
+          layers.get(target)?.canvas.remove();
+          layers.delete(target);
+          continue;
+        }
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) continue;
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.className = "pointer-events-none absolute top-0 left-0 -z-1 w-full print:hidden";
+        target.append(canvas);
+        layers.set(target, ctx);
+      }
+    });
+    for (const surface of surfaces) {
+      surface.setAttribute("data-snow", "");
+      observer.observe(surface);
+    }
 
     let width = 0;
     let height = 0;
@@ -84,43 +102,65 @@ export default function Snowfall() {
     let time = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Keep the wrap distance stable while the mobile address bar slides.
       width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      height = window.matchMedia("(pointer: coarse)").matches
+        ? Math.max(window.innerHeight, window.screen.height)
+        : window.innerHeight;
       const count = Math.round(Math.min(MAX_FLAKES, Math.max(MIN_FLAKES, (width * height) / AREA_PER_FLAKE)));
-      while (flakes.length < count) flakes.push(makeFlake(width, height, true));
+      while (flakes.length < count) flakes.push(makeFlake(width, height));
       flakes.length = count;
     };
 
     const tick = (now: number) => {
-      // A tab in the background gets no frames; after it comes back, one long gap
-      // must not throw every flake down the screen at once.
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       time += dt;
-      ctx.clearRect(0, 0, width, height);
+      // The transformed content tracks ScrollSmoother on desktop and native
+      // scrolling on phones. Small, distant flakes travel less than near ones.
+      const scroll = -content.getBoundingClientRect().top;
+      const visible = Array.from(layers, ([surface, ctx]) => ({
+        ctx, rect: surface.getBoundingClientRect(),
+      }));
+      const dpr = Math.min(window.devicePixelRatio, 1.5);
+      for (const { ctx, rect } of visible) {
+        // Bound the buffer to one viewport even on long articles.
+        const h = Math.min(height, rect.height);
+        const offset = Math.max(0, Math.min(-rect.top, rect.height - h));
+        const { canvas } = ctx;
+        const w = Math.round(rect.width * dpr);
+        const rows = Math.round(h * dpr);
+        if (canvas.width !== w || canvas.height !== rows) {
+          canvas.width = w;
+          canvas.height = rows;
+          canvas.style.height = h + "px";
+        }
+        canvas.style.transform = "translateY(" + offset + "px)";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, rect.width, h);
+        ctx.translate(-rect.left, -rect.top - offset);
+      }
+
+      const period = height + 40;
       for (const flake of flakes) {
         flake.y += flake.speed * dt;
         flake.x += WIND * dt;
-        if (flake.y - flake.r * 2 > height) Object.assign(flake, makeFlake(width, height, false));
         if (flake.x > width + 20) flake.x -= width + 40;
         const x = flake.x + Math.sin(time * flake.freq * Math.PI * 2 + flake.phase) * flake.sway;
+        const y = flake.y - scroll * (0.28 + flake.r * 0.18);
+        const screenY = y - period * Math.floor((y + 20) / period);
         const size = flake.r * 4;
-        ctx.globalAlpha = flake.alpha;
-        ctx.drawImage(sprite, x - size / 2, flake.y - size / 2, size, size);
+        for (const { ctx } of visible) {
+          ctx.globalAlpha = flake.alpha;
+          ctx.drawImage(sprite, x - size / 2, screenY - size / 2, size, size);
+        }
       }
       frame = requestAnimationFrame(tick);
     };
 
     resize();
     frame = requestAnimationFrame(tick);
-    // Fade in, so the snow starts softly instead of popping up.
-    canvas.style.opacity = "1";
     window.addEventListener("resize", resize);
-    // The theme toggle changes data-theme on <html>: recolour the flakes.
     const themeWatch = new MutationObserver(() => {
       sprite = makeSprite();
     });
@@ -130,14 +170,11 @@ export default function Snowfall() {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       themeWatch.disconnect();
+      observer.disconnect();
+      for (const { canvas } of layers.values()) canvas.remove();
+      for (const surface of surfaces) surface.removeAttribute("data-snow");
     };
-  }, []);
+  }, [pathname]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[60] h-full w-full opacity-0 transition-opacity duration-[2000ms] print:hidden"
-    />
-  );
+  return null;
 }
