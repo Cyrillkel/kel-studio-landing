@@ -449,6 +449,10 @@ html:not([data-lang="en"]) .not-found-en {
   }
 }
 
+@keyframes hero-blink {
+  50% { opacity: 0; }
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -467,12 +471,43 @@ html:not([data-lang="en"]) .not-found-en {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-heading {
+    --shine: -20%;
+    mask-image:
+      linear-gradient(110deg, transparent calc(var(--shine) - 8%), black var(--shine), transparent calc(var(--shine) + 8%)),
+      linear-gradient(100deg, rgb(0 0 0 / 96%) 20%, rgb(0 0 0 / 72%) 85%);
+  }
+
+  /* The empty word still occupies one line between erasing and typing. */
+  .hero-word {
+    display: inline-block;
+    min-height: 1lh;
+    white-space: pre;
+    vertical-align: top;
+  }
+
+  .hero-heading[data-typing] .hero-word::after {
+    content: "";
+    display: inline-block;
+    width: 0.06em;
+    height: 0.85em;
+    margin-left: 0.05em;
+    vertical-align: -0.07em;
+    border-radius: 1em;
+    background: linear-gradient(var(--brand-1), var(--brand-2), var(--brand-3));
+    animation: hero-blink 1.3s ease-in-out infinite;
+  }
+
   .hero-line {
     animation: hero-roll 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   h1 > :nth-child(2) .hero-line {
     animation-delay: 0.1s;
+  }
+
+  h1 > :nth-child(3) .hero-line {
+    animation-delay: 0.2s;
   }
 
   .hero-subtitle {

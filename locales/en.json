@@ -22,15 +22,14 @@
     "next": "Next project"
   },
   "hero": {
-    "titleLine1": "Building digital",
+    "titleLines": ["Building digital", "{{word}}", "of the future"],
     "titleWords": [
       "products",
       "services",
       "stores",
       "brands",
-      "solutions"
+      "MVPs"
     ],
-    "titleTail": "of the future",
     "subtitle": "A full-cycle web studio. Design, development, and promotion",
     "ctaPrimary": "Start a project",
     "ctaSecondary": "View our work"
